@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300..700&family=Space+Grotesk:wght@300..700&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+
+:root{
+    /* Background Color */
+    --bg-primary-color: #1b1b1b;
+    --bg-secondary-color: #1E1E1E;
+    --bg-tertiary-color: #2C2C2C;
+
+    /* BG Food Color  */
+    --bg-food-color: #ff5252;
+
+    /* Text Color */
+    --text-primary-color: #ededed;
+    --text-secondary-color: #B3B3B3;
+    --text-accent-color: #10d8a6;
+    
+    /* Font Families */
+    /* --font-primary: 'Quicksand'; */
+
+    /* Spacing */
+
+    --spacing-xsmall: 5px;
+    --spacing-small: 10px;
+    --spacing-medium: 20px;
+    --spacing-large: 30px;
+    --spacing-xlarge: 50px;
+
+    /* border colors  */
+
+    --border-color-primary: #333333;
+    --border-color-secondary: #555555;
+
+    /* Border Radius */
+    --border-radius-xs: 4px;
+    --border-radius-small: 5px;
+    --border-radius-medium: 10px;
+    --border-radius-large: 15px;
+    --border-radius-xlarge: 25px;
+    --border-radius-xxlarge: 50px;
+    --border-radius-circle: 50%;
+}
+
+html,body{
+    height: 100%;
+    width:100%;
+    background-color: black;
+    
+}
+
+html{
+    background-color: var(--bg-primary-color);
+    color: var(--text-primary-color);
+    font-family: "Quicksand";
+}
+
+main,section{
+    width: 100%;
+    height: 100%;
+    padding: var(--spacing-medium) var(--spacing-large);
+}
+
+section{
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-medium);
+    height: 100vh;
+    background-color: var(--bg-secondary-color);
+}
+
+section .infos{
+    display: flex;
+    justify-content: space-between;
+    /* height: 100%; */
+}
+
+section .infos .info{
+    background-color: var(--bg-secondary-color);
+    padding: var(--spacing-small) var(--spacing-medium);
+    border-radius: 10px;
+    border: 2px solid var(--border-color-primary);
+    font-family: 'Space Grotesk', sans-serif;
+
+}
+
+.board{
+    border: 2px solid var(--border-color-primary);
+    flex-grow: 1;
+    border-radius: var(--border-radius-medium);
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(20px,1fr));
+    grid-template-rows: repeat(auto-fill,minmax(20px,1fr));
+    /* gap: 1px; */
+    
+    
+}
+
+.block{
+    /* width: 50px;
+    height: 50px; */
+    border: 1px solid var(--border-color-secondary);
+    /* background-color: var(--text-accent-color); */
+    border-radius: var(--border-radius-small);
+} 
+
+
+.fill{
+    background-color: var(--text-accent-color);
+}
+
+.food{
+    background-color: var(--bg-food-color);
+}
+
+
+.modal{
+    height: 100vh;
+    width: 100vw;
+    position: fixed;
+    /* top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%); */
+    top: 0;
+    background-color: #35353559;
+    backdrop-filter: blur(2px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal .start-game{
+    width: 400px;
+    height: 200px;
+    background-color: var(--border-color-secondary);
+    border-radius: var(--border-radius-medium);
+    border: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-medium);
+    justify-content: center;
+    align-items: center;
+}
+
+.btn{
+    padding: var(--spacing-small) var(--spacing-medium);
+    border: none;
+    border-radius: var(--border-radius-medium);
+    background-color: var(--text-accent-color);
+    color: var(--bg-primary-color);
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    transition: all 0.3s ease;
+
+}
+.btn:hover{
+    transform: scale(1.1);
+}
+
+
+.game-over{
+    color: red;
+    font-size: 24px;
+    font-weight: bold;
+    width: 400px;
+    height: 200px;
+    background-color: var(--border-color-secondary);
+    border-radius: var(--border-radius-medium);
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-medium);
+    justify-content: center;
+    align-items: center;
+    
+    
+}
+
+.game-over{
+    display: none;
+}
+.game-over .btn-restart{
+    padding: var(--spacing-small) var(--spacing-medium);
+    border: none;
+    border-radius: var(--border-radius-medium);
+    background-color: var(--text-accent-color);
+    color: var(--bg-primary-color);
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    transition: all 0.3s ease;
+
+}
