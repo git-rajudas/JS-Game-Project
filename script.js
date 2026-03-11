@@ -69,27 +69,27 @@ function render() {
     }
 
 
-    // snake.forEach(element => {
-    //     blocks[`${element.x},${element.y}`].classList.remove('fill');
-    // });
+    snake.forEach(element => {
+        blocks[`${element.x},${element.y}`].classList.remove('fill');
+    });
 
     snake.unshift(head);
     snake.pop();
 
 
     // applysnakefill
-    // snake.forEach(element => {
-    //     blocks[`${element.x},${element.y}`].classList.add('fill');
-    // });
+    snake.forEach(element => {
+        blocks[`${element.x},${element.y}`].classList.add('fill');
+    });
 
 
      if (head.x < 0 || head.x >= boardRows || head.y < 0 || head.y >= boardCols) {
         alert('Game Over');
-        // modal.style.display = 'flex';
-        // startgameModal.style.display = 'none';
-        // gameOverModal.style.display = 'flex';
-        // clearInterval(intervalId);
-        // return;
+        modal.style.display = 'flex';
+        startgameModal.style.display = 'none';
+        gameOverModal.style.display = 'flex';
+        clearInterval(intervalId);
+        return;
     };
 
 }
@@ -101,21 +101,21 @@ btnStart.addEventListener('click', () => {
     intervalId = setInterval(() => render(),400);
 });
 
-// restartBtn.addEventListener('click', restartGame);
+restartBtn.addEventListener('click', restartGame);
  
-// function restartGame() {
-//     modal.style.display = 'none';
-//     snake = [
-//         { x: 2, y: 30 },
-//         { x: 2, y: 31 },
-//         ];
-//     food = { x: Math.floor(Math.random() * boardRows), y: Math.floor(Math.random() * boardCols) };
-//     intervalId = setInterval(() => {
-//         render();
-//     }, 400);
+function restartGame() {
+    modal.style.display = 'none';
+    snake = [
+        { x: 2, y: 30 },
+        { x: 2, y: 31 },
+        ];
+    food = { x: Math.floor(Math.random() * boardRows), y: Math.floor(Math.random() * boardCols) };
+    intervalId = setInterval(() => {
+        render();
+    }, 400);
 
-//     clearInterval(intervalId);
-// }
+    clearInterval(intervalId);
+}
 
 
 
